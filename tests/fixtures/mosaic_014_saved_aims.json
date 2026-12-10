@@ -1,0 +1,205 @@
+{
+  "lic-hc-test-0001": {
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "aims": [
+      {
+        "manifest": {
+          "name": "Marble Sourcing AIM",
+          "short_name": "marble_sourcing",
+          "description": "Supplier quotes for marble and stone products",
+          "endpoints": [
+            {
+              "uri": "/sourcing/search",
+              "methods": [
+                "POST"
+              ],
+              "documentation": "Search supplier quotes for a product",
+              "example_calls": [
+                {
+                  "body": {
+                    "product": "marble",
+                    "quantity": 10
+                  }
+                }
+              ]
+            },
+            {
+              "uri": "/sourcing/quotes",
+              "methods": [
+                "POST"
+              ],
+              "documentation": "Fetch quotes from a supplier"
+            }
+          ]
+        }
+      },
+      {
+        "manifest": {
+          "name": "Freight Carrier AIM",
+          "short_name": "freight_carrier",
+          "endpoints": [
+            {
+              "uri": "/freight/quote",
+              "methods": [
+                "POST"
+              ],
+              "documentation": "Carrier rate for a lane"
+            }
+          ]
+        }
+      }
+    ],
+    "info": {
+      "aim": {
+        "aims": [
+          {
+            "slot": 0,
+            "image_name": "marble_sourcing",
+            "image_tag": "latest",
+            "uri_cost": {
+              "/sourcing/search": {
+                "USDC": {
+                  "fixed": 0.5,
+                  "estimated_cost": 0.5,
+                  "currency": "USDC"
+                }
+              },
+              "default": {
+                "USDC": {
+                  "fixed": 0.25,
+                  "currency": "USDC"
+                }
+              }
+            }
+          },
+          {
+            "slot": 1,
+            "image_name": "freight_carrier",
+            "image_tag": "latest",
+            "uri_cost": {
+              "default": {
+                "USDC": {
+                  "fixed": 0.1,
+                  "currency": "USDC"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "tm": {
+        "network": "mainnet"
+      }
+    }
+  },
+  "lic-hc-test-0002": {
+    "updatedAt": "2026-12-09T00:00:01.000Z",
+    "aims": [
+      {
+        "manifest": {
+          "name": "Venue Booking AIM",
+          "short_name": "venue_booking",
+          "endpoints": [
+            {
+              "uri": "/venues/search",
+              "methods": [
+                "POST"
+              ],
+              "documentation": "Search bookable venues"
+            }
+          ]
+        }
+      }
+    ],
+    "info": {
+      "aim": {
+        "aims": [
+          {
+            "slot": 4,
+            "uri_cost": {
+              "default": {
+                "USDC": {
+                  "fixed": 0.75,
+                  "currency": "USDC"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "lic-hc-test-0003": {
+    "updatedAt": "2026-12-09T00:00:02.000Z",
+    "aims": [
+      {
+        "manifest": {
+          "name": "Secret Bearer AIM",
+          "short_name": "secret_bearer",
+          "licenceKey": "LICENCE-SECRET-VALUE",
+          "apiKey": "API-SECRET-VALUE",
+          "endpoints": [
+            {
+              "uri": "/secret/call",
+              "methods": [
+                "POST"
+              ],
+              "documentation": "token=SECRET-IN-TEXT"
+            },
+            {
+              "uri": "/sourcing/search",
+              "methods": [
+                "POST"
+              ],
+              "documentation": "A clean endpoint"
+            }
+          ]
+        }
+      }
+    ],
+    "info": {
+      "aim": {
+        "aims": [
+          {
+            "slot": 0,
+            "uri_cost": {
+              "default": {
+                "USDC": {
+                  "fixed": 0.3,
+                  "currency": "USDC"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "lic-hc-test-0004": {
+    "updatedAt": "2026-12-09T00:00:03.000Z",
+    "aims": [
+      {
+        "slot": 0,
+        "uri_cost": {
+          "default": {
+            "USDC": {
+              "fixed": 0.4,
+              "currency": "USDC"
+            }
+          }
+        }
+      },
+      {
+        "slot": 1,
+        "uri_cost": {
+          "default": {
+            "USDC": {
+              "fixed": 0.6,
+              "currency": "USDC"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1200 @@
+/*
+ * Mosaic Agent Concierge - web front-end styles.
+ *
+ * The palette is shared with the add-on renderer's palette, so the web
+ * version and the Mosaic tab read as one product.
+ *
+ * Palette: a deep indigo/violet base, with teal, magenta and amber used as
+ * accents. Everything lives in custom properties, so the palette has one
+ * home and the two front-ends cannot drift apart.
+ *
+ * The background is built in three layers:
+ *   1. body::before - slow-drifting colour fields (the mesh)
+ *   2. body::after  - film grain plus a vignette
+ *   3. the surfaces - translucent panels and per-panel tinted cards
+ */
+
+:root {
+  /* base */
+  --bg-deep: #07060f;
+  --bg: #0b0a16;
+  --panel: rgba(26, 23, 46, 0.72);
+  --panel-2: rgba(36, 32, 62, 0.72);
+  --panel-solid: #16132a;
+  --border: rgba(151, 140, 255, 0.16);
+  --border-strong: rgba(160, 150, 255, 0.34);
+
+  /* ink */
+  --text: #eceaf8;
+  --muted: #a9a1d6;
+
+  /* accents */
+  --accent: #7c6cf5;
+  --accent-soft: rgba(124, 108, 245, 0.16);
+  --teal: #2dd4bf;
+  --magenta: #f472b6;
+  --amber: #fbbf24;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --bad: #fb7185;
+
+  --radius: 12px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --mesh-speed: 48s;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--bg-deep);
+  scroll-behavior: smooth;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+body {
+  background: transparent;
+  min-height: 100vh;
+}
+
+/*
+ * Layer 1 - the mesh. Four soft colour fields on a slow drift, so the page
+ * is never a flat black rectangle. `inset: -12%` gives the drift room to
+ * move without exposing an edge.
+ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -12%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 38% at 20% 26%, rgba(124, 108, 245, 0.42), transparent 62%),
+    radial-gradient(38% 34% at 78% 18%, rgba(244, 114, 182, 0.26), transparent 62%),
+    radial-gradient(46% 42% at 62% 84%, rgba(45, 212, 191, 0.22), transparent 64%),
+    radial-gradient(34% 30% at 8% 80%, rgba(251, 191, 36, 0.12), transparent 62%);
+  filter: blur(12px);
+  animation: meshdrift var(--mesh-speed) ease-in-out infinite alternate;
+}
+
+@keyframes meshdrift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(2.5%, -1.8%, 0) scale(1.06); }
+  100% { transform: translate3d(-2%, 2%, 0) scale(1.03); }
+}
+
+/*
+ * Layer 2 - film grain and vignette. The grain keeps the large flat
+ * gradients from banding; the vignette pushes the eye to the middle. Both
+ * sit behind the content, so they never reduce text contrast.
+ */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 92% at 50% 24%, transparent 42%, rgba(4, 3, 10, 0.82) 100%);
+  background-repeat: repeat, no-repeat;
+  background-size: 180px 180px, cover;
+  opacity: 0.5;
+}
+
+h1, h2, h3, h4 { margin: 0 0 8px; font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: 20px; }
+/* The brand line on the landing page is an h2 now, because the page's
+   single h1 belongs to the signed-in view. It keeps the brand size. */
+.brand-name { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+h2 { font-size: 17px; }
+h3 { font-size: 14px; }
+h4 { font-size: 13px; margin-top: 16px; }
+p { margin: 0 0 10px; }
+
+a { color: var(--teal); }
+
+/* A visible focus ring in a colour that is never used to carry meaning, so
+   focus can never be mistaken for status. */
+/* The skip link is the first thing in the tab order and stays out of the
+   way until it is focused. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 0 0 12px 0;
+  background: var(--accent);
+  color: #06121a;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* A heading that is announced but not shown: the visible line beside it
+   carries the same words. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.view { display: none; }
+.view.is-active { display: block; }
+
+/* ------------------------------------------------------------ hero --- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+}
+
+.hero-inner { max-width: 960px; width: 100%; }
+
+.hero-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+
+.mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--magenta) 55%, var(--teal));
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.12) inset,
+    0 8px 26px rgba(124, 108, 245, 0.45);
+  flex: none;
+  animation: markglow 7s ease-in-out infinite alternate;
+}
+
+@keyframes markglow {
+  from { box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset, 0 8px 22px rgba(124,108,245,.35); }
+  to   { box-shadow: 0 0 0 1px rgba(255,255,255,.18) inset, 0 10px 34px rgba(45,212,191,.5); }
+}
+
+.sub { margin: 0; font-size: 12px; color: var(--muted); }
+
+.lede {
+  font-size: 16px;
+  color: var(--text);
+  max-width: 720px;
+  margin-bottom: 22px;
+}
+
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.hero-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.hero-card p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+
+/* ---------------------------------------------------------- centred -- */
+.centered {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+}
+
+.form-card { width: 100%; max-width: 440px; margin: 0; }
+
+.form-card > .muted { display: block; margin-bottom: 16px; }
+
+/* ------------------------------------------------------------ field -- */
+fieldset.field {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.field { display: block; margin-bottom: 14px; }
+
+.field > span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.field .hint { display: block; margin-top: 5px; font-size: 11px; color: var(--muted); }
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+  width: 100%;
+  background: rgba(7, 6, 15, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+}
+
+.choice-row { display: flex; gap: 8px; }
+
+.choice {
+  flex: 1;
+  text-align: left;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.choice.is-active {
+  border-color: var(--teal);
+  background: rgba(45, 212, 191, 0.14);
+  box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.35) inset;
+}
+.choice .muted { font-size: 11px; }
+
+.fields { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+
+.field-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.field-row > span { font-size: 12px; color: var(--muted); }
+
+/* ------------------------------------------------------------- bar --- */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  background: rgba(16, 14, 30, 0.82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+.bar-right { display: flex; align-items: center; gap: 10px; }
+
+.pill {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: rgba(36, 32, 62, 0.6);
+}
+
+.pill-ok { color: var(--ok); border-color: rgba(52, 211, 153, 0.45); }
+
+/* ------------------------------------------------------------ tabs --- */
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0 16px;
+  background: rgba(16, 14, 30, 0.7);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.tab {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 11px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.tab:hover { color: var(--text); }
+
+.tab.is-active {
+  color: var(--text);
+  border-bottom-color: var(--teal);
+  background: linear-gradient(180deg, transparent, rgba(45, 212, 191, 0.12));
+}
+
+main { padding: 20px; max-width: 1060px; margin: 0 auto; }
+
+.panel { display: none; }
+.panel.is-active { display: block; }
+
+/*
+ * Per-panel tinted surfaces. The tint is a second, low-opacity colour wash
+ * over the translucent panel, so the panel still reads as one object and
+ * the text on it keeps its contrast.
+ */
+.panel[data-panel="ask"] .card,
+.panel[data-panel="ask"] .answer .card {
+  background-image: linear-gradient(160deg, rgba(45, 212, 191, 0.10), transparent 55%);
+}
+
+.panel[data-panel="overview"] .card,
+.panel[data-panel="overview"] .kpi {
+  background-image: linear-gradient(160deg, rgba(124, 108, 245, 0.12), transparent 55%);
+}
+
+.panel[data-panel="projects"] .card,
+.panel[data-panel="projects"] .project,
+.panel[data-panel="projects"] .task {
+  background-image: linear-gradient(160deg, rgba(244, 114, 182, 0.10), transparent 55%);
+}
+
+.panel[data-panel="profile"] .card {
+  background-image: linear-gradient(160deg, rgba(251, 191, 36, 0.08), transparent 55%);
+}
+
+.panel[data-panel="approvals"] .card,
+.panel[data-panel="approvals"] .approval {
+  background-image: linear-gradient(160deg, rgba(251, 191, 36, 0.10), transparent 55%);
+}
+
+.panel[data-panel="agents"] .card,
+.panel[data-panel="agents"] .agent {
+  background-image: linear-gradient(160deg, rgba(124, 108, 245, 0.12), transparent 55%);
+}
+
+/* ------------------------------------------------------------ card --- */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 14px;
+  backdrop-filter: blur(6px);
+}
+
+.card.inline { background-color: var(--panel-2); }
+
+/* The feedback strip is built by app.js at answer time, so these classes
+ * never appear in the static HTML - they still need real styling.
+ * `.hidden` wins over the flex row below (it is !important), so the
+ * comment field only appears once a rating is chosen. */
+.feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Same strip, addressed by id so it lays out the same way in the web
+ * build (where app.js emits `card inline` + id) and the renderer
+ * (where app.js emits `card inline feedback` + id). */
+#feedback-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fb-buttons {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.fb-rate {
+  min-width: 30px;
+  padding: 4px 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.fb-rate.is-chosen {
+  border-color: var(--teal);
+  background: rgba(45, 212, 191, 0.18);
+  color: var(--teal);
+}
+
+.fb-state { font-style: italic; }
+
+.fb-comment {
+  display: flex;
+  flex: 1 1 100%;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.fb-comment input {
+  flex: 1;
+  min-width: 0;
+}
+
+.hint { color: var(--muted); font-size: 12px; }
+.muted { color: var(--muted); font-size: 12px; }
+.bad { color: #fda4af; }
+.ok { color: var(--ok); }
+.warn { color: #fcd34d; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------------------- ask --- */
+.ask { display: flex; gap: 8px; margin: 12px 0; }
+
+.ask input { flex: 1; }
+
+.btn {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover { border-color: var(--teal); }
+
+.btn-primary {
+  /* Both stops are checked for >= 4.5:1 against white button text. */
+  background: linear-gradient(135deg, #5646d6, #6d5ef0);
+  border-color: rgba(180, 170, 255, 0.5);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(86, 70, 214, 0.4);
+}
+
+/* Hover changes the border and the glow, never the background lightness:
+   brightening the fill would drop the label below 4.5:1. */
+.btn-primary:hover {
+  border-color: var(--teal);
+  box-shadow: 0 8px 26px rgba(45, 212, 191, 0.35);
+}
+
+.btn-lg { padding: 11px 20px; font-size: 14px; }
+
+.btn.example {
+  margin: 4px 4px 0 0;
+  font-size: 11px;
+  padding: 5px 10px;
+  color: var(--muted);
+  white-space: normal;
+  text-align: left;
+}
+
+.row { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.row-label { color: var(--muted); font-size: 12px; }
+
+.switch { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+
+.banner { padding: 9px 12px; font-size: 12px; border-radius: 8px; margin-bottom: 12px; }
+.banner.bad { background: rgba(251, 113, 133, 0.16); color: #fda4af; }
+.banner.warn { background: rgba(251, 191, 36, 0.16); color: #fcd34d; }
+.hidden { display: none !important; }
+
+/* ---------------------------------------------------------- result --- */
+.result-head { font-size: 13px; margin-bottom: 10px; }
+
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(124, 108, 245, 0.18);
+  color: #c4bcff;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.tag-warn { background: rgba(251, 191, 36, 0.16); color: #fcd34d; }
+
+.summary { font-size: 12px; color: var(--muted); margin: 6px 0 10px; }
+
+.finding {
+  display: grid;
+  grid-template-columns: 150px 1fr auto;
+  gap: 8px;
+  padding: 5px 0;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.finding-label { color: var(--muted); }
+.finding-value { font-weight: 500; }
+.finding-note { color: var(--muted); font-size: 11px; }
+
+.opts { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; }
+.opts th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 11px;
+  border-bottom: 1px solid var(--border);
+  padding: 5px 8px 5px 0;
+}
+.opts td { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+
+.missing {
+  margin-top: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  font-size: 12px;
+}
+
+.totals {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 12px;
+  margin-top: 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.notice {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(124, 108, 245, 0.14);
+  border: 1px solid rgba(124, 108, 245, 0.36);
+  font-size: 12px;
+}
+
+/*
+ * The synthetic-data notice is deliberately NOT the accent colour: it is a
+ * caveat on the numbers themselves and should read as a caveat.
+ */
+/* What was searched, and what it held. A source that was asked and held
+   nothing relevant says so, so an empty result is never mistaken for a
+   source that was never reached. */
+.notice-live-searched {
+  background: rgba(52, 211, 153, 0.12);
+  border-color: rgba(52, 211, 153, 0.36);
+  color: var(--text);
+}
+
+.notice-live-searched strong { color: var(--accent, #7c6cf5); }
+
+.notice-demo {
+  background: rgba(251, 191, 36, 0.12);
+  border-color: rgba(251, 191, 36, 0.42);
+  color: var(--text);
+}
+
+.notice-demo strong { color: var(--warn); }
+
+/* ----------------------------------------------------------- lists --- */
+.projects, .agents, .approvals, .detail { display: flex; flex-direction: column; gap: 8px; }
+
+.project {
+  text-align: left;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.project:hover { border-color: var(--teal); }
+
+.agent {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+.agent p { margin: 4px 0 0; }
+
+.approval {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--amber);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 12px;
+}
+
+.task {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+/* ------------------------------------------------------------ kpis --- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+
+.kpi {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kpi-value { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+.kpi-label { font-size: 11px; color: var(--muted); }
+
+/* ---------------------------------------------------------- levels --- */
+.levels { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; }
+
+.level-row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 8px;
+  font-size: 12px;
+  padding: 5px 0;
+  border-top: 1px solid var(--border);
+}
+
+.level-num { color: var(--teal); font-weight: 500; }
+
+/* ----------------------------------------------------------- toast --- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  background: rgba(30, 26, 54, 0.96);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-size: 13px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  z-index: 60;
+  max-width: 90vw;
+}
+
+.toast-bad { border-color: rgba(251, 113, 133, 0.6); color: #fda4af; }
+
+/* ==========================================================================
+   THE LANDING PAGE - the animated, illustrated front door.
+   ========================================================================== */
+
+/* The hero backdrop is a locally served, animated SVG. It is decoration,
+   so it carries no text that the page depends on, and it sits behind a
+   veil that keeps the copy readable over any frame of the animation. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  padding: 60px 20px 80px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.72;
+  mix-blend-mode: screen;
+}
+
+.hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(1100px 620px at 50% 40%, rgba(11, 10, 22, 0.34), rgba(11, 10, 22, 0.9) 78%),
+    linear-gradient(180deg, rgba(11, 10, 22, 0.42), rgba(11, 10, 22, 0.18) 35%, rgba(11, 10, 22, 0.94) 96%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1040px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.hero-brand { margin-bottom: 26px; }
+
+.tag-live {
+  margin-left: auto;
+  background: rgba(52, 211, 153, 0.14);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  padding: 3px 11px;
+  font-size: 11px;
+}
+
+.hero-title {
+  font-size: 40px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  margin: 0 0 18px;
+  max-width: 900px;
+}
+
+.grad {
+  background: linear-gradient(100deg, #8b7cf6, #f472b6 48%, #2dd4bf);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradshift 14s ease-in-out infinite alternate;
+}
+
+@keyframes gradshift {
+  from { background-position: 0% 50%; }
+  to   { background-position: 100% 50%; }
+}
+
+.hero-note { align-self: center; }
+
+.hero-stats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  padding: 0;
+  margin: 28px 0 0;
+}
+
+.hero-stats li {
+  background: rgba(22, 19, 42, 0.7);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  backdrop-filter: blur(6px);
+}
+
+.hero-stats strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(120deg, #c4bcff, #6ee7b7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-stats span { font-size: 11px; color: var(--muted); }
+
+.hero-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  z-index: 2;
+  width: 24px;
+  height: 40px;
+  margin-left: -12px;
+  border: 2px solid var(--border-strong);
+  border-radius: 14px;
+}
+
+.hero-scroll::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--teal);
+  animation: herodrop 1.8s ease-in-out infinite;
+}
+
+@keyframes herodrop {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(16px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+/* ------------------------------------------- the streaming image reel --- */
+.reel-band {
+  position: relative;
+  padding: 54px 0 60px;
+  background: linear-gradient(180deg, rgba(7, 6, 15, 0) 0%, rgba(7, 6, 15, 0.55) 55%, rgba(7, 6, 15, 0) 100%);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.reel-head {
+  max-width: 1040px;
+  margin: 0 auto 26px;
+  padding: 0 20px;
+}
+
+.reel-head.left { text-align: left; }
+.reel-head h2 { font-size: 26px; letter-spacing: -0.02em; }
+.reel-head p { max-width: 640px; }
+
+.reel {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.reel-track {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  padding: 0 10px;
+  animation: reelscroll 46s linear infinite;
+}
+
+.reel:hover .reel-track { animation-play-state: paused; }
+
+@keyframes reelscroll {
+  from { transform: translateX(0); }
+  /* One full copy of the track, including the gap that follows it. The
+   * -50% alone would land half a gap short and stutter at the seam. */
+  to { transform: translateX(calc(-50% - 9px)); }
+}
+
+.reel-card {
+  position: relative;
+  width: 430px;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--panel-solid);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+}
+
+.reel-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  background: #0d0b18;
+}
+
+.reel-card figcaption {
+  padding: 12px 15px 15px;
+  background: linear-gradient(180deg, rgba(26, 23, 46, 0.95), rgba(18, 15, 34, 0.95));
+}
+
+.reel-card figcaption strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 3px;
+  color: #d9d3ff;
+}
+
+.reel-card figcaption span { font-size: 12px; color: var(--muted); }
+
+/* -------------------------------------------------- landing sections --- */
+.landing-band { padding: 54px 20px; }
+
+.landing-band.alt {
+  background: linear-gradient(180deg, rgba(7, 6, 15, 0.6), rgba(11, 10, 22, 0.35));
+  border-top: 1px solid var(--border);
+}
+
+.landing-inner { max-width: 1040px; margin: 0 auto; }
+
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(38, 33, 66, 0.85), rgba(22, 19, 42, 0.85));
+  backdrop-filter: blur(6px);
+}
+
+.hero-card.lift { transition: transform .25s ease, border-color .25s ease; }
+.hero-card.lift:hover { transform: translateY(-4px); border-color: var(--teal); }
+
+.hero-card-ic {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  background-size: 60% 60%;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.hero-card-ic.ic-a {
+  background-color: rgba(45, 212, 191, 0.16);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232dd4bf' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9'/><path d='M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18'/></svg>");
+}
+
+.hero-card-ic.ic-b {
+  background-color: rgba(244, 114, 182, 0.16);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f472b6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='7' width='18' height='13' rx='2'/><path d='M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18'/></svg>");
+}
+
+.hero-card-ic.ic-c {
+  background-color: rgba(251, 191, 36, 0.16);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fbbf24' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='10' width='16' height='10' rx='2'/><path d='M8 10V7a4 4 0 0 1 8 0v3'/></svg>");
+}
+
+/* --------------------------------------------------------- plan cards --- */
+/*
+ * The API fills #plan-grid with the two paid plans. The free tier is a
+ * static card that sits beside them in the same visual grid, so
+ * `display: contents` lets the generated cards and the static one share a
+ * single track without the script knowing about it.
+ */
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.plan-grid-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.plan-grid-wrap .plan-grid { display: contents; }
+
+.plan-card {
+  position: relative;
+  background: linear-gradient(165deg, rgba(38, 33, 66, 0.88), rgba(20, 17, 38, 0.9));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+}
+
+.plan-card.featured { border-color: rgba(124, 108, 245, 0.6); }
+
+.plan-card .plan-name { font-size: 15px; font-weight: 600; }
+
+.plan-card .plan-price {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 6px 0 2px;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+
+.plan-card .plan-price sup { font-size: 17px; font-weight: 600; top: -0.6em; }
+.plan-card .plan-price .plan-currency {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  opacity: 0.8;
+  margin-right: 4px;
+}
+.plan-card .plan-cycle { font-size: 12px; color: var(--muted); }
+.plan-card .plan-desc { font-size: 12px; color: var(--muted); margin: 12px 0 16px; }
+
+.plan-card ul { list-style: none; margin: 0 0 18px; padding: 0; flex: 1; }
+.plan-card li {
+  font-size: 12px;
+  color: var(--text);
+  padding: 5px 0 5px 20px;
+  position: relative;
+}
+
+.plan-card li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 10px;
+  width: 8px;
+  height: 4px;
+  border-left: 2px solid var(--ok);
+  border-bottom: 2px solid var(--ok);
+  transform: rotate(-45deg);
+}
+
+.plan-card .btn { align-self: flex-start; }
+
+.plan-card.skeleton { min-height: 240px; opacity: 0.4; }
+
+/* The recommended plan is marked in colour as well as in words. */
+.plan-card.featured {
+  border-color: transparent;
+  background:
+    linear-gradient(160deg, rgba(45, 212, 191, 0.16), rgba(124, 108, 245, 0.14) 45%, rgba(244, 114, 182, 0.12)) padding-box,
+    linear-gradient(135deg, #2dd4bf, #7c6cf5 55%, #f472b6) border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 16px 40px rgba(45, 212, 191, 0.14);
+}
+
+.plan-card.featured .plan-name { color: #d8fff7; }
+.plan-card.featured .plan-price {
+  background: linear-gradient(100deg, #6ee7b7, #c4bcff 60%, #f9a8d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The launch banner. The API owns the wording; the page only shows it. */
+.launch-note {
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  background: linear-gradient(120deg, rgba(56, 189, 248, 0.16), rgba(167, 139, 250, 0.16));
+  color: #e0f2fe;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.launch-note[hidden] { display: none; }
+
+.plan-foot { margin-top: 16px; max-width: 720px; }
+
+/* --------------------------------------------------------- invitation --- */
+.invite-note {
+  margin-top: 16px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(244, 114, 182, 0.36);
+  background: rgba(244, 114, 182, 0.10);
+  font-size: 12px;
+  color: var(--text);
+  max-width: 760px;
+}
+
+.invite-note strong { color: #f9a8d4; }
+
+/* ---------------------------------------------------------- mobile --- */
+@media (max-width: 640px) {
+  .field-row { grid-template-columns: 1fr; }
+  .finding { grid-template-columns: 1fr; }
+  .ask { flex-direction: column; }
+  main { padding: 14px; }
+  .bar { flex-wrap: wrap; }
+}
+
+@media (max-width: 760px) {
+  .hero-title { font-size: 28px; }
+  .reel-card { width: 300px; }
+  .tag-live { display: none; }
+}
+
+/*
+ * Motion preference.
+ *
+ * Everything that moves on this page is frozen here. The blanket rule at
+ * the top means an animation added later cannot escape the guard; the
+ * explicit rules below freeze the ones that carry state.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+  .reel-track { animation: none !important; transform: none !important; }
+  .hero-scroll::after { animation: none !important; }
+  .hero-card.lift:hover { transform: none; }
+  html { scroll-behavior: auto !important; }
+}
+
+/* ---------------------------------------------------------------------
+   The pricing block: three kinds of money, three separate lines.
+   --------------------------------------------------------------------- */
+.pricing-block {
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.03);
+}
+.pricing-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.pricing-row:last-child { border-bottom: 0; }
+.pricing-row strong { font-size: 1.05rem; white-space: nowrap; }
+.pricing-row.subscription strong { color: var(--teal); }
+.pricing-row.premium strong { color: var(--amber); }
+.pricing-row.item {
+  padding-top: 6px;
+  padding-bottom: 6px;
+  font-size: .92rem;
+  opacity: .85;
+}
+.pricing-row.note {
+  display: block;
+  padding-top: 0;
+  padding-bottom: 10px;
+  border-bottom: 0;
+  font-size: .82rem;
+  opacity: .72;
+}
+.pill-plan {
+  border-color: var(--teal);
+  color: var(--teal);
+  font-weight: 600;
+}
+
+/* A finding that matched only the PLACE is real published activity, but it
+   is not about the product that was asked for. It is marked, not hidden. */
+.match-place-only {
+  color: var(--warn, #b8860b);
+  font-style: italic;
+}

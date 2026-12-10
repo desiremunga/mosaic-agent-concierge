@@ -1,0 +1,121 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  acceptance:
+    name: Acceptance suite (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Byte-compile the backend
+        run: python -m compileall -q app server.py scripts tests
+
+      - name: Run the acceptance suite
+        run: python tests/suite.py
+
+  clients:
+    name: Client syntax and manifest checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Syntax-check every client script
+        run: |
+          set -euo pipefail
+          for f in \
+            web/app.js \
+            addon/mcp/server.js \
+            addon/mcp/setup.js \
+            addon/scripts/install-addon.js \
+            addon/scripts/verify_live.mjs \
+            addon/scripts/verify_public.mjs \
+            addon/mcp/_verify_client.mjs \
+            addon/vault/seed-content.mjs \
+            addon/vault/seed-vault.mjs \
+            addon/lib/cdp.mjs \
+            addon/lib/mosaic-process.mjs
+          do
+            echo "checking $f"
+            node --check "$f"
+          done
+          node --check tests/renderer_manifest_probe.cjs
+
+      - name: Validate the add-on manifest
+        run: |
+          node -e '
+            const m = require("./addon/mosaic-addon/agent-concierge/manifest.json");
+            const required = ["manifestVersion", "id", "version", "name", "renderer"];
+            for (const k of required) {
+              if (!(k in m)) { console.error("manifest is missing " + k); process.exit(1); }
+            }
+            if (m.id !== "agent-concierge") { console.error("unexpected add-on id"); process.exit(1); }
+            if (!Array.isArray(m.permissions)) { console.error("permissions must be a list"); process.exit(1); }
+            console.log("manifest ok:", m.id, m.version);
+          '
+
+  hygiene:
+    name: Repository hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: No committed secrets, databases or logs
+        run: |
+          set -euo pipefail
+          fail=0
+          # nothing that looks like local runtime state
+          if git ls-files | grep -E '(^|/)(data|run|\.venv|node_modules)/' ; then
+            echo "::error::local runtime state is committed"; fail=1
+          fi
+          if git ls-files | grep -E '\.(sqlite3|db|log|wal|shm)$' ; then
+            echo "::error::a database or log file is committed"; fail=1
+          fi
+          # no absolute machine paths in the tracked source
+          if git grep -nIE 'C:\\\\Users\\\\|/home/[a-z]+/|/Users/[a-z]+/' -- \
+              ':!*.log' ':!AUDIT-REPORT.md' ; then
+            echo "::error::an absolute machine path is committed"; fail=1
+          fi
+          # no token-shaped strings
+          if git grep -nIE '(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|BEGIN [A-Z ]*PRIVATE KEY)' ; then
+            echo "::error::a credential-shaped string is committed"; fail=1
+          fi
+          exit $fail
+
+      - name: The required files are present
+        run: |
+          set -euo pipefail
+          for f in README.md LICENSE CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md \
+                   requirements.txt .gitignore \
+                   .github/ISSUE_TEMPLATE/bug_report.yml \
+                   .github/ISSUE_TEMPLATE/feature_request.yml \
+                   .github/PULL_REQUEST_TEMPLATE.md ; do
+            test -f "$f" || { echo "::error::missing $f"; exit 1; }
+          done
+          echo "all required files present"

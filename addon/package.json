@@ -1,0 +1,19 @@
+{
+  "name": "agent-concierge-addon",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mosaic Companion add-on + MCP server for the Mosaic Agent Concierge (personal and business workspaces over a network of specialist agents)",
+  "scripts": {
+    "install-addon": "node scripts/install-addon.js",
+    "uninstall-addon": "node scripts/install-addon.js --uninstall",
+    "register-mcp": "node mcp/setup.js",
+    "unregister-mcp": "node mcp/setup.js --remove",
+    "verify-mcp": "node mcp/_verify_client.mjs",
+    "seed-vault": "node vault/seed-vault.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.76"
+  }
+}

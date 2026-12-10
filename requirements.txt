@@ -1,0 +1,12 @@
+# Runtime dependencies
+#
+# The Mosaic Agent Concierge backend uses ONLY the Python standard library.
+# There is nothing to install: clone, then `python server.py`.
+#
+# This file exists so that the intent is explicit, and so that the day a
+# dependency becomes genuinely necessary, that day is a decision rather than
+# an accident.
+#
+# Optional extras (not required, not installed by default):
+#   ollama   -> local-model refinement via a local Ollama server
+#               (enable with AC_LLM=ollama)

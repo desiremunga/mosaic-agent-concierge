@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/desiremunga/mosaic-agent-concierge/security/advisories/new
+    about: Report a security problem privately. Please do not open a public issue.
+  - name: Question or usage help
+    url: https://github.com/desiremunga/mosaic-agent-concierge/discussions
+    about: Ask a question about running or using the Concierge.

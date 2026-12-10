@@ -1,0 +1,69 @@
+name: Bug report
+description: Something does not behave the way it is documented to behave.
+title: "[bug] "
+labels: ["bug", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report this.
+
+        **Please do not report security issues here.** Use the private
+        vulnerability reporting form in the Security tab instead.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you observe, and what did you expect instead?
+      placeholder: |
+        Expected: the market quote is labelled as a market quote.
+        Actual: it appears under the buying section as a supplier price.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The exact request or action that triggers it.
+      placeholder: |
+        1. Ask: "price of freezers from a supplier"
+        2. Open the Concierge tab
+        3. ...
+    validations:
+      required: true
+
+  - type: input
+    id: surface
+    attributes:
+      label: Which surface
+      description: Where did you see it?
+      placeholder: Add-on tab / MCP client / Web surface / API
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "Concierge 1.0.0, Mosaic Companion 0.1.14"
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Paste the relevant API response, log line or screenshot.
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Please confirm
+      options:
+        - label: I have not included any credentials, invitation codes or personal data in this report.
+          required: true

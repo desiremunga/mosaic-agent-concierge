@@ -1,0 +1,24 @@
+{
+  "manifestVersion": 1,
+  "id": "agent-concierge",
+  "version": "1.0.0",
+  "name": "Agent Concierge",
+  "description": "One local intelligence layer over a network of specialist agents. Personal and business workspaces, capability-based discovery, selective profile disclosure, and a human approval centre.",
+  "author": "Mosaic Agent Concierge",
+  "ipcNamespace": "agent-concierge",
+  "mountPoint": "tab",
+  "permissions": [
+    "nodes:read"
+  ],
+  "tab": {
+    "label": "Concierge",
+    "icon": "Sparkles",
+    "order": 89
+  },
+  "renderer": {
+    "entry": "renderer/index.html"
+  },
+  "updates": {
+    "checkMode": "manual"
+  }
+}

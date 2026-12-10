@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Illustration">
+  <defs></defs>
+  <rect width="1200" height="750" fill="#10141c"/>
+  <rect x="0" y="0" width="1200" height="750" fill="url(#sgrid)"/>
+
+  <g font-family="-apple-system, Segoe UI, Roboto, Helvetica, sans-serif">
+    <text x="70" y="86" fill="#e6edf3" font-size="24">The approval gate</text>
+    <text x="70" y="118" fill="#8b98a9" font-size="15">the only path to a consequential action - and it stops at your decision</text>
+    <g class="s4-flow">
+      <rect x="70" y="170" width="250" height="90" rx="16" fill="#161b22" stroke="#2a3341"/>
+      <text x="195" y="210" fill="#e6edf3" font-size="17" text-anchor="middle">Agent prepares</text>
+      <text x="195" y="236" fill="#8b98a9" font-size="13" text-anchor="middle">draft order / booking</text>
+      <path d="M330 215 H430" stroke="#5b9cf8" stroke-width="2" stroke-dasharray="6 6"/>
+      <path d="M424 206 L440 215 L424 224 Z" fill="#5b9cf8"/>
+      <rect x="450" y="150" width="300" height="130" rx="20" fill="#1c2230" stroke="#d29922" stroke-opacity="0.8"/>
+      <text x="600" y="200" fill="#e8c46a" font-size="19" text-anchor="middle">You decide</text>
+      <text x="600" y="228" fill="#8b98a9" font-size="13" text-anchor="middle">approve or reject</text>
+      <text x="600" y="252" fill="#8b98a9" font-size="13" text-anchor="middle">nothing happens until you act</text>
+      <path d="M760 215 H860" stroke="#8b98a9" stroke-width="2" stroke-dasharray="6 6" opacity="0.5"/>
+      <path d="M854 206 L870 215 L854 224 Z" fill="#8b98a9" opacity="0.5"/>
+      <rect x="880" y="170" width="250" height="90" rx="16" fill="#161b22" stroke="#2a3341" opacity="0.75"/>
+      <text x="1005" y="210" fill="#8b98a9" font-size="17" text-anchor="middle">You carry it out</text>
+      <text x="1005" y="236" fill="#8b98a9" font-size="13" text-anchor="middle">order / pay / send / sign</text>
+    </g>
+    <g class="s4-lock">
+      <rect x="70" y="380" width="1060" height="270" rx="20" fill="#161b22" stroke="#2a3341"/>
+      <g transform="translate(140,455)">
+        <rect x="-34" y="0" width="68" height="54" rx="12" fill="#1c2230" stroke="#d29922" stroke-opacity="0.8"/>
+        <path d="M-16 0 V-18 a16 16 0 0 1 32 0 V0" fill="none" stroke="#d29922" stroke-width="4"/>
+        <circle cx="0" cy="24" r="6" fill="#d29922"/>
+      </g>
+      <text x="230" y="470" fill="#e6edf3" font-size="21">There is no button that places an order.</text>
+      <text x="230" y="504" fill="#8b98a9" font-size="16">Approving records your intent. The service has no route and no tool</text>
+      <text x="230" y="530" fill="#8b98a9" font-size="16">that executes it, so there is nothing to misconfigure and no way to bypass it.</text>
+      <g class="s4-tags">
+        <rect x="230" y="566" width="120" height="38" rx="19" fill="rgba(248,81,73,0.12)" stroke="#f85149" stroke-opacity="0.5"/>
+        <text x="290" y="591" fill="#ff9a94" font-size="14" text-anchor="middle">spend</text>
+        <rect x="362" y="566" width="120" height="38" rx="19" fill="rgba(248,81,73,0.12)" stroke="#f85149" stroke-opacity="0.5"/>
+        <text x="422" y="591" fill="#ff9a94" font-size="14" text-anchor="middle">order</text>
+        <rect x="494" y="566" width="120" height="38" rx="19" fill="rgba(248,81,73,0.12)" stroke="#f85149" stroke-opacity="0.5"/>
+        <text x="554" y="591" fill="#ff9a94" font-size="14" text-anchor="middle">send</text>
+        <rect x="626" y="566" width="120" height="38" rx="19" fill="rgba(248,81,73,0.12)" stroke="#f85149" stroke-opacity="0.5"/>
+        <text x="686" y="591" fill="#ff9a94" font-size="14" text-anchor="middle">sign</text>
+      </g>
+    </g>
+  </g>
+  <style>
+    .sgrid{opacity:0}
+
+    .s4-lock{transform-box:fill-box;transform-origin:center;animation:s4shake 3.4s ease-in-out infinite}
+    @keyframes s4shake{0%,88%,100%{transform:translateX(0)}92%{transform:translateX(-4px)}96%{transform:translateX(4px)}}
+    .s4-tags rect{animation:s4blink 3.4s ease-in-out infinite}
+    .s4-tags g:nth-child(2) rect{animation-delay:.15s}
+    .s4-tags g:nth-child(3) rect{animation-delay:.3s}
+    .s4-tags g:nth-child(4) rect{animation-delay:.45s}
+    @keyframes s4blink{0%,86%,100%{opacity:1}92%{opacity:.45}}
+  
+  </style>
+</svg>

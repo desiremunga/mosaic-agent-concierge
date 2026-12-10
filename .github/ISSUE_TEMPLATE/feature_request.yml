@@ -1,0 +1,58 @@
+name: Feature request
+description: Suggest a capability, a specialist, or a provider.
+title: "[feature] "
+labels: ["enhancement", "needs triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do that is hard or impossible today?
+      placeholder: I need to compare quotes from three suppliers against a budget.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: The proposal
+      description: What would you like the Concierge to do?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which area
+      options:
+        - A new specialist agent
+        - A new live evidence provider
+        - The add-on tab (renderer)
+        - The MCP server
+        - The web surface
+        - The API
+        - The Vault
+        - Documentation
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: provenance
+    attributes:
+      label: Evidence and provenance
+      description: >
+        If this adds a provider, which public source would it use, and what
+        would it be allowed to claim? The Concierge distinguishes live facts,
+        contextual facts and demonstration values - a proposal that does not
+        say which is which will be asked to.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Please confirm
+      options:
+        - label: This feature does not require the Concierge to spend, order, book, send, sign or pay without an explicit human approval.
+          required: true

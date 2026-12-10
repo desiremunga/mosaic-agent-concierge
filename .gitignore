@@ -1,0 +1,77 @@
+# ---------------------------------------------------------------------------
+# Mosaic Agent Concierge - ignore rules
+#
+# The repository holds SOURCE only. Nothing below is ever committed: no live
+# database, no account data, no invitation codes, no credentials, no logs, no
+# tunnel URLs, no browser state, no installed add-on state, no local paths.
+# ---------------------------------------------------------------------------
+
+# --- local runtime state (never shared) -------------------------------------
+data/
+run/
+
+# --- local working notes ----------------------------------------------------
+# AUDIT-REPORT.md is the machine-local report: it names local paths and the
+# live tunnel URL. The public, sanitised equivalent is docs/VERIFICATION.md.
+AUDIT-REPORT.md
+server.py.premulti
+
+# A one-shot migration script that has already been applied to the renderer.
+# It is kept locally for reference, but it is not part of the shipped source.
+scripts/patch_renderer_manifest.py
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+*.wal
+*.shm
+
+# --- local installation artefacts ------------------------------------------
+# Generated on the host by scripts/install_service.py, with absolute paths.
+scripts/concierge-service.cmd
+scripts/concierge-service.vbs
+
+# --- downloaded third-party binaries ---------------------------------------
+# cloudflared is fetched per-machine, never vendored.
+tools/*.exe
+tools/cloudflared
+
+# --- python ----------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- node ------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-store/
+
+# --- editors / OS ----------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- secrets and local configuration ---------------------------------------
+.env
+.env.*
+*.pem
+*.key
+secrets.json
+config.local.*
+*.local.json
+
+# --- misc -------------------------------------------------------------------
+*.bak
+*.orig
+*.rej
+*.tmp

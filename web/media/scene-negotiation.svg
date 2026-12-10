@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Illustration">
+  <defs></defs>
+  <rect width="1200" height="750" fill="#10141c"/>
+  <rect x="0" y="0" width="1200" height="750" fill="url(#sgrid)"/>
+
+  <g font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+    <text x="70" y="86" fill="#e6edf3" font-size="24">Quotes returned by the specialists</text>
+    <text x="70" y="118" fill="#8b98a9" font-size="15">the Concierge compares them and negotiates before you ever see a number</text>
+    <g class="s3-rows">
+      <g transform="translate(70,160)">
+        <rect width="1060" height="86" rx="14" fill="#161b22" stroke="#2a3341"/>
+        <text x="28" y="38" fill="#e6edf3" font-size="18">Option A - economy, direct</text>
+        <text x="28" y="64" fill="#8b98a9" font-size="14">6 hours lead time</text>
+        <rect class="s3-bar" x="640" y="30" width="240" height="14" rx="7" fill="rgba(91,156,248,0.35)"/>
+        <text x="1010" y="52" fill="#5b9cf8" font-size="24" text-anchor="end">412</text>
+      </g>
+      <g transform="translate(70,266)">
+        <rect width="1060" height="86" rx="14" fill="#161b22" stroke="#2a3341"/>
+        <text x="28" y="38" fill="#e6edf3" font-size="18">Option B - economy, fastest</text>
+        <text x="28" y="64" fill="#8b98a9" font-size="14">4 hours lead time</text>
+        <rect class="s3-bar" x="640" y="30" width="300" height="14" rx="7" fill="rgba(167,139,250,0.35)"/>
+        <text x="1010" y="52" fill="#a78bfa" font-size="24" text-anchor="end">588</text>
+      </g>
+      <g transform="translate(70,372)">
+        <rect x="0" y="0" width="1060" height="86" rx="14" fill="rgba(63,185,80,0.07)" stroke="#3fb950" stroke-opacity="0.7"/>
+        <text x="28" y="38" fill="#e6edf3" font-size="18">Negotiated - Option A, 3 hours</text>
+        <text x="28" y="64" fill="#3fb950" font-size="14">best value for the request</text>
+        <rect class="s3-bar" x="640" y="30" width="188" height="14" rx="7" fill="rgba(63,185,80,0.5)"/>
+        <text x="1010" y="52" fill="#3fb950" font-size="24" text-anchor="end">371</text>
+      </g>
+    </g>
+    <g class="s3-badge">
+      <rect x="70" y="500" width="330" height="52" rx="26" fill="rgba(91,156,248,0.14)" stroke="#5b9cf8" stroke-opacity="0.6"/>
+      <text x="96" y="533" fill="#5b9cf8" font-size="17">held for your approval</text>
+    </g>
+    <g class="s3-badge s3-b2">
+      <rect x="420" y="500" width="300" height="52" rx="26" fill="rgba(210,153,34,0.12)" stroke="#d29922" stroke-opacity="0.6"/>
+      <text x="446" y="533" fill="#e8c46a" font-size="17">never executed for you</text>
+    </g>
+  </g>
+  <style>
+    .sgrid{opacity:0}
+
+    .s3-bar{transform-box:fill-box;transform-origin:left center;animation:s3grow 1.4s ease-out both}
+    .s3-rows g:nth-child(2) .s3-bar{animation-delay:.25s}
+    .s3-rows g:nth-child(3) .s3-bar{animation-delay:.5s}
+    @keyframes s3grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    .s3-badge{opacity:0;animation:s3in .6s ease-out 1.1s forwards}
+    .s3-b2{animation-delay:1.5s}
+    @keyframes s3in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  
+  </style>
+</svg>

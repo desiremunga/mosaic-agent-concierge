@@ -1,0 +1,768 @@
+/*
+ * Agent Concierge - renderer styles.
+ *
+ * Dark by default, because Mosaic's own chrome is dark and a white panel
+ * inside the app reads as a broken web page.
+ *
+ * The palette is the web front-end's palette: a deep indigo/violet base
+ * with teal, magenta and amber accents. Every colour is a CSS custom
+ * property so the palette lives in one place, and the in-app tab and the
+ * web page read as the same product.
+ *
+ * The background is three layers:
+ *   1. body::before - slow-drifting colour fields (the mesh)
+ *   2. body::after  - film grain plus a vignette
+ *   3. the surfaces - translucent panels and per-panel tinted cards
+ *
+ * This panel is narrow (about 360px in a Mosaic side panel), so every
+ * multi-column layout collapses early.
+ */
+
+:root {
+  /* base */
+  --bg-deep: #07060f;
+  --bg: #0b0a16;
+  --panel: rgba(26, 23, 46, 0.72);
+  --panel-2: rgba(36, 32, 62, 0.72);
+  --panel-solid: #16132a;
+  --border: rgba(151, 140, 255, 0.16);
+  --border-strong: rgba(160, 150, 255, 0.34);
+
+  /* ink */
+  --text: #eceaf8;
+  --muted: #a9a1d6;
+
+  /* accents */
+  --accent: #7c6cf5;
+  --accent-soft: rgba(124, 108, 245, 0.16);
+  --teal: #2dd4bf;
+  --magenta: #f472b6;
+  --amber: #fbbf24;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --bad: #fb7185;
+
+  --radius: 12px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --mesh-speed: 48s;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--bg-deep);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+body {
+  background: transparent;
+  min-height: 100vh;
+}
+
+/*
+ * Layer 1 - the mesh. Three soft colour fields on a slow drift. `inset:
+ * -12%` gives the drift room to move without exposing an edge.
+ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -12%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 40% at 18% 14%, rgba(124, 108, 245, 0.40), transparent 62%),
+    radial-gradient(42% 36% at 84% 30%, rgba(244, 114, 182, 0.24), transparent 62%),
+    radial-gradient(52% 46% at 50% 88%, rgba(45, 212, 191, 0.20), transparent 64%);
+  filter: blur(10px);
+  animation: meshdrift var(--mesh-speed) ease-in-out infinite alternate;
+}
+
+@keyframes meshdrift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(2%, -1.5%, 0) scale(1.05); }
+  100% { transform: translate3d(-1.5%, 1.5%, 0) scale(1.02); }
+}
+
+/*
+ * Layer 2 - film grain and vignette. Both sit behind the content, so they
+ * never reduce text contrast.
+ */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    radial-gradient(130% 90% at 50% 20%, transparent 40%, rgba(4, 3, 10, 0.78) 100%);
+  background-repeat: repeat, no-repeat;
+  background-size: 180px 180px, cover;
+  opacity: 0.5;
+}
+
+h1, h2, h3, h4 { margin: 0 0 8px; font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: 15px; }
+h2 { font-size: 14px; }
+h3 { font-size: 13px; }
+h4 { font-size: 13px; margin-top: 16px; }
+p { margin: 0 0 10px; }
+
+/* A visible focus ring in a colour that never carries meaning, so focus
+   cannot be mistaken for status. */
+/* The skip link is the first thing in the tab order and stays out of the
+   way until it is focused. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 0 0 12px 0;
+  background: var(--accent);
+  color: #06121a;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* A label that is announced but not shown. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------------------------------------------------------- header -- */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: rgba(16, 14, 30, 0.82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+.mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--magenta) 55%, var(--teal));
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.12) inset,
+    0 6px 18px rgba(124, 108, 245, 0.4);
+  flex: none;
+  animation: markglow 7s ease-in-out infinite alternate;
+}
+
+@keyframes markglow {
+  from { box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset, 0 6px 16px rgba(124,108,245,.32); }
+  to   { box-shadow: 0 0 0 1px rgba(255,255,255,.18) inset, 0 8px 24px rgba(45,212,191,.45); }
+}
+
+.sub { margin: 0; font-size: 11px; color: var(--muted); }
+
+.bar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.modes {
+  display: inline-flex;
+  background: rgba(36, 32, 62, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+}
+
+.mode {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mode.is-active {
+  background: rgba(45, 212, 191, 0.16);
+  color: var(--teal);
+  box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.4) inset;
+}
+
+.pill {
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: rgba(36, 32, 62, 0.6);
+  white-space: nowrap;
+}
+
+.pill-ok { color: var(--ok); border-color: rgba(52, 211, 153, 0.45); }
+.pill-bad { color: #fda4af; border-color: rgba(251, 113, 133, 0.45); }
+.pill-idle { color: var(--muted); }
+
+/* ---------------------------------------------------------- policy -- */
+.policy {
+  position: relative;
+  background:
+    linear-gradient(100deg, rgba(251, 191, 36, 0.14), rgba(124, 108, 245, 0.12)),
+    var(--panel-solid);
+  border-bottom: 1px solid rgba(251, 191, 36, 0.28);
+  padding: 8px 14px;
+  font-size: 12px;
+  color: var(--text);
+  box-shadow: inset 3px 0 0 rgba(251, 191, 36, 0.5);
+}
+
+.policy strong { color: #fcd34d; margin-right: 6px; }
+
+.banner {
+  padding: 9px 14px;
+  font-size: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.banner.info { background: rgba(124, 108, 245, 0.16); color: var(--text); }
+.banner.warn { background: rgba(251, 191, 36, 0.16); color: #fcd34d; }
+.banner.bad { background: rgba(251, 113, 133, 0.16); color: #fda4af; }
+
+/* !important so the hidden state always wins over any layout `display`
+ * on the same element (e.g. the runtime feedback comment row). */
+.hidden { display: none !important; }
+
+/* ------------------------------------------------------------ tabs -- */
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0 10px;
+  background: rgba(16, 14, 30, 0.7);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.tab:hover { color: var(--text); }
+
+.tab.is-active {
+  color: var(--text);
+  border-bottom-color: var(--teal);
+  background: linear-gradient(180deg, transparent, rgba(45, 212, 191, 0.14));
+}
+
+main { padding: 14px; max-width: 1000px; }
+
+.panel { display: none; }
+.panel.is-active { display: block; }
+
+/*
+ * Per-panel tinted surfaces. Each panel carries a different low-opacity
+ * colour wash, so you can tell at a glance which tab you are in, and the
+ * text on the surface keeps its contrast.
+ */
+.panel[data-panel="ask"] .card {
+  background-image: linear-gradient(160deg, rgba(45, 212, 191, 0.10), transparent 55%);
+}
+
+.panel[data-panel="projects"] .card,
+.panel[data-panel="projects"] .project,
+.panel[data-panel="projects"] .task {
+  background-image: linear-gradient(160deg, rgba(244, 114, 182, 0.10), transparent 55%);
+}
+
+.panel[data-panel="approvals"] .card,
+.panel[data-panel="approvals"] .approval {
+  background-image: linear-gradient(160deg, rgba(251, 191, 36, 0.10), transparent 55%);
+}
+
+.panel[data-panel="profile"] .card {
+  background-image: linear-gradient(160deg, rgba(124, 108, 245, 0.12), transparent 55%);
+}
+
+.panel[data-panel="agents"] .card,
+.panel[data-panel="agents"] .agent {
+  background-image: linear-gradient(160deg, rgba(124, 108, 245, 0.12), transparent 55%);
+}
+
+/* ------------------------------------------------------------ card -- */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 14px;
+  backdrop-filter: blur(6px);
+}
+
+.card.inline { background-color: var(--panel-2); }
+
+/* The feedback strip is built by app.js at answer time, so these classes
+ * never appear in the static HTML - they still need real styling.
+ * `.hidden` is !important so it still wins over the flex row below and
+ * the comment field only appears once a rating is chosen. */
+.feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fb-buttons {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.fb-rate {
+  min-width: 30px;
+  padding: 4px 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.fb-rate.is-chosen {
+  border-color: var(--teal);
+  background: rgba(45, 212, 191, 0.18);
+  color: var(--teal);
+}
+
+.fb-state { font-style: italic; }
+
+.fb-comment {
+  display: flex;
+  flex: 1 1 100%;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.fb-comment.hidden { display: none; }
+
+.fb-comment input {
+  flex: 1;
+  min-width: 0;
+}
+
+.hint { color: var(--muted); font-size: 12px; }
+.muted { color: var(--muted); font-size: 12px; }
+.bad { color: #fda4af; }
+.ok { color: var(--ok); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------------------ ask -- */
+.ask { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+
+.ask input {
+  flex: 1 1 200px;
+  min-width: 0;
+  background: rgba(7, 6, 15, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  color: var(--text);
+  font: inherit;
+}
+
+.ask input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+}
+
+.btn {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 7px 13px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn:hover { border-color: var(--teal); }
+
+.btn-primary {
+  /* Both stops are checked for >= 4.5:1 against white button text. */
+  background: linear-gradient(135deg, #5646d6, #6d5ef0);
+  border-color: rgba(180, 170, 255, 0.5);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 5px 16px rgba(86, 70, 214, 0.4);
+}
+
+/* Hover changes the border and the glow, never the background lightness:
+   brightening the fill would drop the label below 4.5:1. */
+.btn-primary:hover {
+  border-color: var(--teal);
+  box-shadow: 0 7px 20px rgba(45, 212, 191, 0.35);
+}
+
+/* --------------------------------------------------------- result -- */
+.result-head { font-size: 12px; margin-bottom: 10px; }
+
+.answer .card.inline { margin-bottom: 10px; }
+
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(124, 108, 245, 0.18);
+  color: #c4bcff;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.tag-warn { background: rgba(251, 191, 36, 0.16); color: #fcd34d; }
+
+.summary { font-size: 12px; color: var(--muted); margin: 6px 0 10px; }
+
+.finding {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 2px 8px;
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.finding-label { color: var(--muted); }
+.finding-value { font-weight: 500; }
+.finding-note { color: var(--muted); font-size: 11px; grid-column: 1 / -1; }
+
+.opts { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; }
+.opts th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 11px;
+  border-bottom: 1px solid var(--border);
+  padding: 5px 8px 5px 0;
+}
+.opts td { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+.share-table td { padding: 5px 8px 5px 0; }
+
+.missing {
+  margin-top: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  font-size: 12px;
+}
+
+.totals {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.notice {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: rgba(124, 108, 245, 0.14);
+  border: 1px solid rgba(124, 108, 245, 0.36);
+  font-size: 12px;
+}
+
+/*
+ * The synthetic-data notice that travels with the figures. It is
+ * deliberately NOT the accent colour the other notices use: it is a
+ * caveat on the numbers themselves, and it should read as a caveat
+ * rather than as another piece of ordinary information.
+ */
+/* What was searched, and what it held. A source that was asked and held
+   nothing relevant says so, so an empty result is never mistaken for a
+   source that was never reached. */
+.notice-live-searched {
+  background: rgba(52, 211, 153, 0.12);
+  border-color: rgba(52, 211, 153, 0.36);
+  color: var(--text);
+}
+
+.notice-live-searched strong {
+  color: var(--accent, #7c6cf5);
+}
+
+.notice-demo {
+  background: rgba(251, 191, 36, 0.12);
+  border-color: rgba(251, 191, 36, 0.42);
+  color: var(--text);
+}
+
+.notice-demo strong {
+  color: var(--warn);
+}
+
+/* ------------------------------------------------------------ plan -- */
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.plan-cell {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.plan-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.plan-value { font-size: 13px; }
+
+/* ---------------------------------------------------------- lists -- */
+.projects, .agents, .approvals, .detail { display: flex; flex-direction: column; gap: 8px; }
+
+.project {
+  text-align: left;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.project:hover { border-color: var(--teal); }
+
+.agent {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 12px;
+}
+
+.agent p { margin: 4px 0 0; }
+
+.approval {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--amber);
+  border-radius: 8px;
+  padding: 11px;
+  font-size: 12px;
+}
+
+.task {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 12px;
+}
+
+.row { display: flex; align-items: center; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
+.row label { color: var(--muted); font-size: 12px; }
+
+select {
+  background: rgba(7, 6, 15, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 6px 9px;
+  font: inherit;
+  font-size: 12px;
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+}
+
+/* ----------------------------------------------------------- kpis -- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 12px; }
+
+.kpi {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kpi-value {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  background: linear-gradient(120deg, #c4bcff, #6ee7b7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.kpi-label { font-size: 11px; color: var(--muted); }
+
+/* --------------------------------------------------------- levels -- */
+.levels { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; }
+
+.level-row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 8px;
+  font-size: 12px;
+  padding: 4px 0;
+  border-top: 1px solid var(--border);
+}
+
+.level-num { color: var(--teal); font-weight: 500; }
+
+.rules { margin: 0; padding-left: 18px; font-size: 12px; color: var(--muted); }
+.rules li { margin-bottom: 7px; }
+.rules strong { color: var(--text); }
+
+/* ----------------------------------------------------------- foot -- */
+.foot {
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+}
+
+/* --------------------------------------------------------- narrow -- */
+/*
+ * The panel is roughly 360px wide in Mosaic. Two columns of anything is
+ * already tight at that width, so the wide layouts collapse here rather
+ * than at a phone breakpoint.
+ */
+@media (max-width: 460px) {
+  main { padding: 11px; }
+  .card { padding: 12px; }
+  .bar { padding: 9px 11px; }
+  .tabs { padding: 0 6px; }
+  .plan-grid { grid-template-columns: 1fr 1fr; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .finding { grid-template-columns: 1fr; }
+  .finding-note { grid-column: auto; }
+}
+
+@media (max-width: 340px) {
+  .plan-grid, .cards { grid-template-columns: 1fr; }
+  .mode { padding: 4px 9px; }
+}
+
+/* ---------------------------------------------------------------------
+   Motion preference.
+
+   The blanket rule means an animation added later cannot escape the
+   guard. The explicit rules below freeze the ones that carry state.
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+  .mark { animation: none !important; }
+}
+
+/* ---------------------------------------------------------------------
+   The pricing block: three kinds of money, three separate lines.
+   --------------------------------------------------------------------- */
+.pricing-block {
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.03);
+}
+.pricing-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.pricing-row:last-child { border-bottom: 0; }
+.pricing-row strong { white-space: nowrap; }
+.pricing-row.subscription strong { color: var(--teal); }
+.pricing-row.premium strong { color: var(--amber); }
+.pricing-row.item { padding: 5px 14px; font-size: .88rem; opacity: .85; }
+.pricing-row.note {
+  display: block;
+  padding: 0 14px 10px;
+  border-bottom: 0;
+  font-size: .82rem;
+  opacity: .72;
+}
+
+/* A finding that matched only the PLACE is real published activity but
+   it is not about the product that was asked for. It is marked, not
+   hidden, and it is marked differently from ordinary context. */
+.match-place-only {
+  color: var(--warn, #b8860b);
+  font-style: italic;
+}

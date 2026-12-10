@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Illustration">
+  <defs></defs>
+  <rect width="1200" height="750" fill="#10141c"/>
+  <rect x="0" y="0" width="1200" height="750" fill="url(#sgrid)"/>
+
+  <g font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+    <g class="s2-orbit">
+      <ellipse cx="600" cy="375" rx="330" ry="190" fill="none" stroke="#2a3341" stroke-dasharray="6 10"/>
+      <ellipse cx="600" cy="375" rx="240" ry="132" fill="none" stroke="#2a3341" stroke-dasharray="4 8"/>
+    </g>
+    <circle cx="600" cy="375" r="86" fill="#161b22" stroke="#5b9cf8" stroke-opacity="0.6"/>
+    <text x="600" y="366" fill="#e6edf3" font-size="20" text-anchor="middle">Concierge</text>
+    <text x="600" y="392" fill="#8b98a9" font-size="14" text-anchor="middle">capability search</text>
+    <g stroke="#5b9cf8" stroke-opacity="0.35">
+      <line x1="600" y1="375" x2="330" y2="250"/><line x1="600" y1="375" x2="880" y2="250"/>
+      <line x1="600" y1="375" x2="300" y2="470"/><line x1="600" y1="375" x2="900" y2="470"/>
+      <line x1="600" y1="375" x2="600" y2="170"/>
+    </g>
+    <g class="s2-nodes">
+      <g transform="translate(330,250)"><circle r="52" fill="#1c2230" stroke="#a78bfa" stroke-opacity="0.7"/><text y="-6" fill="#e6edf3" font-size="14" text-anchor="middle">Travel</text><text y="14" fill="#8b98a9" font-size="12" text-anchor="middle">Research</text></g>
+      <g transform="translate(880,250)"><circle r="52" fill="#1c2230" stroke="#a78bfa" stroke-opacity="0.7"/><text y="-6" fill="#e6edf3" font-size="14" text-anchor="middle">Visa</text><text y="14" fill="#8b98a9" font-size="12" text-anchor="middle">Information</text></g>
+      <g transform="translate(300,470)"><circle r="52" fill="#1c2230" stroke="#a78bfa" stroke-opacity="0.7"/><text y="-6" fill="#e6edf3" font-size="14" text-anchor="middle">Accommo</text><text y="14" fill="#8b98a9" font-size="12" text-anchor="middle">dation</text></g>
+      <g transform="translate(900,470)"><circle r="52" fill="#1c2230" stroke="#a78bfa" stroke-opacity="0.7"/><text y="-6" fill="#e6edf3" font-size="14" text-anchor="middle">Trans</text><text y="14" fill="#8b98a9" font-size="12" text-anchor="middle">port</text></g>
+      <g transform="translate(600,170)"><circle r="52" fill="#1c2230" stroke="#a78bfa" stroke-opacity="0.7"/><text y="-6" fill="#e6edf3" font-size="14" text-anchor="middle">Budget</text><text y="14" fill="#8b98a9" font-size="12" text-anchor="middle">Agent</text></g>
+    </g>
+  </g>
+  <style>
+    .sgrid{opacity:0}
+
+    .s2-orbit{transform-box:fill-box;transform-origin:center;animation:s2spin 28s linear infinite}
+    @keyframes s2spin{to{transform:rotate(360deg)}}
+    .s2-nodes circle{animation:s2pulse 3.2s ease-in-out infinite}
+    .s2-nodes g:nth-child(2) circle{animation-delay:.4s}
+    .s2-nodes g:nth-child(3) circle{animation-delay:.8s}
+    .s2-nodes g:nth-child(4) circle{animation-delay:1.2s}
+    .s2-nodes g:nth-child(5) circle{animation-delay:1.6s}
+    @keyframes s2pulse{0%,100%{stroke-opacity:.35;r:52}50%{stroke-opacity:1;r:56}}
+  
+  </style>
+</svg>

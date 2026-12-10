@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mosaic Agent Concierge</title>
+    <!--
+      Mosaic serves add-on assets with no Cache-Control header, so Chromium
+      reuses the cached script after an edit. The bootstrap below appends a
+      unique version to every asset URL, so each edit is a new cache key.
+      Never revert this to plain <link>/<script> tags.
+    -->
+    <link rel="stylesheet" href="style.css" id="ac-css" />
+  </head>
+  <body>
+    <!-- The skip link is the first thing in the tab order. It stays out of
+         the way until it is focused. -->
+    <a class="skip-link" href="#main">Skip to the main content</a>
+    <header class="bar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <h1>Agent Concierge</h1>
+          <p class="sub" id="mode-line">Personal workspace &mdash; loading&hellip;</p>
+        </div>
+      </div>
+      <div class="bar-right">
+        <div class="modes" role="tablist" aria-label="Workspace">
+          <button class="mode is-active" data-mode="personal" role="tab" aria-selected="true">Personal</button>
+          <button class="mode" data-mode="business" role="tab" aria-selected="false">Business</button>
+        </div>
+        <span id="api-state" class="pill pill-idle">connecting&hellip;</span>
+        <button id="refresh" class="btn" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <!--
+      The no-execution notice is permanent chrome, not a footer. A reader can
+      copy a row out of this panel and lose the chrome with it, so the panels
+      that carry proposals repeat the caveat underneath them too.
+    -->
+    <div id="policy" class="policy" role="note">
+      <strong>The Concierge never acts on its own.</strong>
+      <span id="policy-text">
+        It prepares drafts and raises approval requests. You decide, and you carry out the action
+        yourself &mdash; nothing here books, pays, orders, sends or signs.
+      </span>
+    </div>
+
+    <div id="banner" class="banner hidden" role="status" aria-live="polite"></div>
+
+    <nav class="tabs" role="tablist" aria-label="Concierge sections">
+      <button class="tab is-active" data-tab="ask" role="tab" aria-selected="true">Ask</button>
+      <button class="tab" data-tab="projects" role="tab" aria-selected="false">Projects</button>
+      <button class="tab" data-tab="approvals" role="tab" aria-selected="false">Approvals</button>
+      <button class="tab" data-tab="profile" role="tab" aria-selected="false">Profile</button>
+      <button class="tab" data-tab="agents" role="tab" aria-selected="false">Agents</button>
+    </nav>
+
+    <main id="main">
+      <!-- ---------------------------------------------------------- Ask -- -->
+      <section class="panel is-active" data-panel="ask">
+        <section class="card">
+          <h2>Tell the Concierge what you want</h2>
+          <p class="hint">
+            One assistant in front of a network of specialists. Name a specialist you already
+            trust, or describe the job and let the Concierge find the right capabilities for
+            you. It works out your intent, coordinates the specialists, and brings the results
+            back as one answer. Try:
+            &ldquo;I want to spend two weeks in Cameroon in August&rdquo;, or
+            &ldquo;prepare our marketing campaign and get supplier quotes for office furniture&rdquo;.
+          </p>
+          <form id="ask-form" class="ask">
+            <label class="visually-hidden" for="ask-input">Describe what you would
+              like the Concierge to do</label>
+            <input id="ask-input" type="text" autocomplete="off"
+                   placeholder="I want to organise a holiday to Cameroon." />
+            <button class="btn btn-primary" type="submit">Ask the Concierge</button>
+          </form>
+          <div id="ask-answer" class="answer"></div>
+        </section>
+
+        <section class="card">
+          <h2>How your request was handled</h2>
+          <div id="ask-plan" class="plan"></div>
+        </section>
+      </section>
+
+      <!-- ----------------------------------------------------- Projects -- -->
+      <section class="panel" data-panel="projects">
+        <section class="card">
+          <h2>Active projects</h2>
+          <p class="hint">One project per request. The Concierge keeps responsibility for it.</p>
+          <div id="projects-list" class="projects"></div>
+        </section>
+        <section class="card">
+          <h2>Project detail</h2>
+          <div id="project-detail" class="detail">
+            <p class="hint">Choose a project above.</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- ---------------------------------------------------- Approvals -- -->
+      <section class="panel" data-panel="approvals">
+        <section class="card">
+          <h2>Your approval centre</h2>
+          <div class="cards" id="kpis"></div>
+          <p class="hint">
+            Every item below is a proposal the Concierge prepared for you. Approving it records
+            your decision; it does not carry the action out. You still book, pay, send or sign
+            it yourself.
+          </p>
+          <div id="approvals-list" class="approvals"></div>
+        </section>
+      </section>
+
+      <!-- ------------------------------------------------------- Profile -- -->
+      <section class="panel" data-panel="profile">
+        <section class="card">
+          <h2>Your agent profile</h2>
+          <p class="hint">
+            The Concierge shares your details with specialists <strong>one field at a time</strong>,
+            and only with agents you have authorised. No specialist ever receives your whole
+            profile &mdash; and the Concierge tells you what it held back.
+          </p>
+          <div id="profile-body" class="profile"></div>
+        </section>
+        <section class="card">
+          <h2>Permission level</h2>
+          <p class="hint">
+            How much the Concierge may do before it has to ask. Level 5 stays in force at every
+            level.
+          </p>
+          <div class="row">
+            <label for="level">This workspace runs at level</label>
+            <select id="level"></select>
+            <button id="level-save" class="btn" type="button">Save</button>
+          </div>
+          <div id="level-help" class="levels"></div>
+        </section>
+      </section>
+
+      <!-- ------------------------------------------------------- Agents -- -->
+      <section class="panel" data-panel="agents">
+        <section class="card">
+          <h2>The specialist registry</h2>
+          <p class="hint">
+            Internal specialists and external providers are discovered the same way &mdash; by the
+            capability tags they carry. Add a specialist to the registry and the Concierge can
+            put it to work.
+          </p>
+          <div id="agents-list" class="agents"></div>
+        </section>
+        <section class="card">
+          <h2>What this product will not do</h2>
+          <ul class="rules">
+            <li>
+              <strong>It never books, pays, orders, sends or signs.</strong> Those become approval
+              requests that only you can action.
+            </li>
+            <li>
+              <strong>It does not hand your whole profile to a specialist.</strong> Each agent gets
+              only the fields that are both relevant to it and granted by you.
+            </li>
+            <li>
+              <strong>It does not mix workspaces.</strong> Personal and business projects, profiles
+              and memories stay separate, in one place.
+            </li>
+            <li>
+              <strong>It does not run anywhere else.</strong> The whole service runs on your own
+              machine.
+            </li>
+          </ul>
+        </section>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span id="api-url"></span>
+      <span>&middot; Agent Concierge v1.0 &middot; local only</span>
+    </footer>
+
+    <script>
+      /*
+       * Asset loader with cache-busting.
+       *
+       * Mosaic's `mosaic-addon://` protocol handler resolves the path and
+       * hands it to net.fetch(file://...) with NO Cache-Control header, so
+       * Chromium reuses the cached script after an edit: the document is
+       * re-read but the script resource is not, and the page keeps running
+       * the OLD code while a direct fetch shows the new bytes. Appending a
+       * unique ?v= to each asset URL makes each edit a new cache key.
+       *
+       * The assets are loaded dynamically rather than with plain <script>
+       * tags because a static src attribute cannot interpolate a runtime
+       * timestamp. config.js must be in place before app.js runs, so they
+       * are loaded in sequence.
+       */
+      (function () {
+        var v = String(Date.now());
+        window.__AC_ASSET_VERSION = v;
+        var css = document.getElementById('ac-css');
+        if (css) css.href = 'style.css?v=' + v;
+
+        function load(src, next) {
+          var s = document.createElement('script');
+          s.src = src + '?v=' + v;
+          s.onload = function () { if (next) next(); };
+          s.onerror = function () {
+            if (window.console) console.error('[agent-concierge] failed to load ' + src);
+          };
+          document.body.appendChild(s);
+        }
+        load('config.js', function () { load('app.js', null); });
+      })();
+    </script>
+  </body>
+</html>

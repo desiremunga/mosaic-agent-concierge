@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mosaic Agent Concierge</title>
+<link rel="stylesheet" href="/style.css?v=7">
+</head>
+<body>
+
+<!--
+  The skip link is the first thing in the tab order. It is invisible until
+  it is focused, which is what keeps it out of the way of the design.
+-->
+<a class="skip-link" href="#main">Skip to the main content</a>
+
+<!-- ============================= LANDING ============================= -->
+<section id="view-landing" class="view is-active">
+  <div class="hero">
+    <img class="hero-bg" src="/media/hero-aurora.svg" alt="" aria-hidden="true">
+    <div class="hero-veil"></div>
+
+    <div class="hero-inner">
+      <div class="hero-brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-name">Mosaic Agent Concierge</h1>
+          <p class="sub">One intelligence layer over a network of specialists.</p>
+        </div>
+        <span class="tag tag-live">Runs entirely on your own machine</span>
+      </div>
+
+      <h2 class="hero-title">
+        One request, coordinated across the whole panel.
+        <span class="grad">Nothing is spent, sent, booked or signed without you.</span>
+      </h2>
+
+      <p class="lede">
+        Name a specialist you already trust, or just describe the job and let
+        the Concierge find the right capabilities for you. It reads what you
+        mean, briefs the specialists, compares what they come back with, and
+        hands you one clear result &mdash; with every consequential step
+        waiting for your approval before it happens.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" data-go="signup">Create an account</button>
+        <button class="btn btn-lg" data-go="login">Sign in</button>
+        <span class="muted hero-note">Free for everyone for now &mdash; every plan, no payment taken.</span>
+      </div>
+
+      <ul class="hero-stats">
+        <li><strong id="stat-agents">16</strong><span>specialists in the registry</span></li>
+        <li><strong>7</strong><span>capabilities the Concierge can route to</span></li>
+        <li><strong>5</strong><span>permission levels you set yourself</span></li>
+        <li><strong>0</strong><span>actions it can take on its own</span></li>
+      </ul>
+    </div>
+
+    <a class="hero-scroll" href="#how" aria-label="Scroll to how it works"></a>
+  </div>
+
+  <!-- ---------------- how it works: the streaming reel ---------------- -->
+  <section class="reel-band" id="how">
+    <div class="reel-head">
+      <h2>What happens when you send a request</h2>
+      <p class="muted">Every frame below comes from the product's own
+         behaviour &mdash; the same capability routing, the same quotes, the
+         same approval gate.</p>
+    </div>
+
+    <div class="reel" id="reel">
+      <div class="reel-track">
+        <figure class="reel-card">
+          <img src="/media/scene-intent.svg?v=1" alt="A request being read as a travel plan, with the destination, duration and budget captured">
+          <figcaption><strong>1. It understands you</strong><span>Your intent, the capabilities it needs, and the details you actually gave it.</span></figcaption>
+        </figure>
+        <figure class="reel-card">
+          <img src="/media/scene-discovery.svg?v=1" alt="The Concierge discovering specialists by capability and connecting them">
+          <figcaption><strong>2. It finds the specialists</strong><span>Discovery is a capability search, not a fixed list &mdash; new specialists are usable straight away.</span></figcaption>
+        </figure>
+        <figure class="reel-card">
+          <img src="/media/scene-negotiation.svg?v=1" alt="Quotes from specialists being compared and negotiated down">
+          <figcaption><strong>3. It negotiates</strong><span>Options are compared side by side and the best value is put in front of you.</span></figcaption>
+        </figure>
+        <figure class="reel-card">
+          <img src="/media/scene-approval.svg?v=1" alt="An approval gate stopping a consequential action until a person decides">
+          <figcaption><strong>4. It asks before it acts</strong><span>Approval is a gate in the code, not a checkbox in a settings page.</span></figcaption>
+        </figure>
+        <figure class="reel-card">
+          <img src="/media/scene-personal.svg?v=1" alt="A personal travel plan with a flight, a stay and a combined budget">
+          <figcaption><strong>Personal workspace</strong><span>Travel, visas, shopping, courses, personal admin.</span></figcaption>
+        </figure>
+        <figure class="reel-card">
+          <img src="/media/scene-business.svg?v=1" alt="A business workspace with supplier quotes, a campaign draft and operations panels">
+          <figcaption><strong>Business workspace</strong><span>Procurement, marketing, finance, operations.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- the two workspaces ---------------- -->
+  <section class="landing-band">
+    <div class="landing-inner">
+      <div class="hero-grid">
+        <div class="hero-card lift">
+          <div class="hero-card-ic ic-a" aria-hidden="true"></div>
+          <h3>Your personal workspace</h3>
+          <p>Travel, visas, shopping, courses, personal admin. It learns your
+             preferences and shares them only with the specialists you
+             allow.</p>
+        </div>
+        <div class="hero-card lift">
+          <div class="hero-card-ic ic-b" aria-hidden="true"></div>
+          <h3>Your business workspace</h3>
+          <p>Procurement, marketing, finance, operations. Personal and
+             company work sit side by side in one place, and never mix.</p>
+        </div>
+        <div class="hero-card lift">
+          <div class="hero-card-ic ic-c" aria-hidden="true"></div>
+          <h3>You are the last step</h3>
+          <p>Ordering, booking, paying, sending and signing are prepared and
+             proposed &mdash; never performed. Approval is the product, not a
+             setting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- pricing: read from the API ---------------- -->
+  <section class="landing-band alt" id="pricing">
+    <div class="landing-inner">
+      <div class="reel-head left">
+        <h2>Subscription plans. Free for everyone for now.</h2>
+        <p class="muted">Routine work by the core specialist panel is included
+           in your subscription plan. A one-off plan estimate is quoted
+           separately and is never folded into the subscription.</p>
+      </div>
+
+      <!--
+        #plan-grid is filled by the API with the subscription plan catalogue.
+        There is no free tier card: the offer is the catalogue, and during
+        the launch every plan is charged nothing. The launch banner above
+        says so in the API's own words.
+      -->
+      <p class="launch-note" id="launch-note" hidden></p>
+
+      <div class="plan-grid-wrap">
+        <div class="plan-grid" id="plan-grid">
+          <div class="plan-card skeleton" aria-hidden="true"></div>
+          <div class="plan-card skeleton" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <p class="muted plan-foot" id="plan-foot"></p>
+
+      <p class="invite-note">
+        <strong>Accounts are opened by invitation.</strong> Every account gets
+        the same concierge for now. Tell us what you are trying to get done
+        and we will invite you.
+      </p>
+    </div>
+  </section>
+
+  <section class="landing-band">
+    <div class="landing-inner">
+      <div class="notice notice-demo">
+        <strong>Demonstration data.</strong> The agent findings, prices and
+        quotes shown by the Concierge are synthetic sample output from a local
+        demonstration dataset, not live supplier, carrier or venue results, and
+        not a quote from any provider.
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============================== SIGN UP ============================= -->
+<section id="view-signup" class="view">
+  <div class="centered">
+    <div class="card form-card">
+      <h2>Create your account</h2>
+      <p class="muted">Your account owns its workspace, profile, projects,
+         approvals and memory. Nothing is shared with another account.
+         An invitation code is required.</p>
+
+      <!-- A <label> may wrap only ONE labelable control, so a pair of
+           buttons is a group: fieldset + legend is the correct markup. -->
+      <fieldset class="field">
+        <legend>Account type</legend>
+        <div class="choice-row" id="kind-choice" role="group"
+             aria-label="Account type">
+          <button type="button" class="choice is-active" data-kind="individual"
+                  aria-pressed="true">
+            <strong>Individual</strong>
+            <span class="muted">Personal workspace</span>
+          </button>
+          <button type="button" class="choice" data-kind="business"
+                  aria-pressed="false">
+            <strong>Business</strong>
+            <span class="muted">Company workspace</span>
+          </button>
+        </div>
+      </fieldset>
+
+      <label class="field" for="su-invite">
+        <span>Invitation code</span>
+        <input id="su-invite" name="invitation" type="text" autocomplete="off"
+               spellcheck="false" placeholder="MOSAIC-XXXX-XXXX-XXXX"
+               aria-describedby="su-invite-hint">
+        <span class="hint" id="su-invite-hint">This service is invitation only.
+           Enter the code you were given &mdash; the server checks it before
+           the account is created.</span>
+      </label>
+
+      <label class="field" for="su-email">
+        <span>Email address</span>
+        <input id="su-email" name="email" type="email" autocomplete="email" required>
+      </label>
+
+      <label class="field" id="su-org-field" for="su-org" hidden>
+        <span>Organisation name</span>
+        <input id="su-org" name="organisation" type="text" autocomplete="organization">
+      </label>
+
+      <label class="field" for="su-name">
+        <span>Your name</span>
+        <input id="su-name" name="name" type="text" autocomplete="name">
+      </label>
+
+      <label class="field" for="su-pass">
+        <span>Password</span>
+        <input id="su-pass" name="password" type="password" autocomplete="new-password"
+               required aria-describedby="su-pass-hint">
+        <span class="hint" id="su-pass-hint">At least 10 characters. A short
+           phrase works well.</span>
+      </label>
+
+      <div id="su-error" class="banner bad hidden" role="alert"></div>
+      <div class="row">
+        <button class="btn btn-primary" id="su-submit">Create account</button>
+        <button class="btn" data-go="login">I already have an account</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== LOG IN ============================= -->
+<section id="view-login" class="view">
+  <div class="centered">
+    <div class="card form-card">
+      <h2>Sign in</h2>
+      <label class="field" for="li-email">
+        <span>Email address</span>
+        <input id="li-email" name="email" type="email" autocomplete="email" required>
+      </label>
+      <label class="field" for="li-pass">
+        <span>Password</span>
+        <input id="li-pass" name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <div id="li-error" class="banner bad hidden" role="alert"></div>
+      <div class="row">
+        <button class="btn btn-primary" id="li-submit">Sign in</button>
+        <button class="btn" data-go="signup">Create an account</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= DASHBOARD ============================= -->
+<section id="view-app" class="view">
+  <header class="bar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <h1 id="who-name">Concierge</h1>
+        <p class="sub" id="who-detail"></p>
+      </div>
+    </div>
+    <div class="bar-right">
+      <span class="pill" id="ws-pill"></span>
+      <span class="pill pill-plan" id="plan-badge"></span>
+      <button class="btn" id="signout">Sign out</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Concierge sections">
+    <button class="tab is-active" data-tab="ask" role="tab" aria-selected="true">Ask</button>
+    <button class="tab" data-tab="overview" role="tab" aria-selected="false">Overview</button>
+    <button class="tab" data-tab="projects" role="tab" aria-selected="false">Projects</button>
+    <button class="tab" data-tab="profile" role="tab" aria-selected="false">Profile</button>
+    <button class="tab" data-tab="approvals" role="tab" aria-selected="false">Approvals</button>
+    <button class="tab" data-tab="agents" role="tab" aria-selected="false">Agents</button>
+  </nav>
+
+  <main id="main">
+    <!-- ---- ask ---- -->
+    <div class="panel is-active" data-panel="ask">
+      <div class="ask">
+        <input id="ask-text" placeholder="Tell the Concierge what you would like done&hellip;"
+               aria-label="Tell the Concierge what you would like done">
+        <button class="btn btn-primary" id="ask-go">Send</button>
+      </div>
+      <div class="muted" id="ask-examples"></div>
+      <div id="ask-result" class="answer"></div>
+    </div>
+
+    <!-- ---- overview ---- -->
+    <div class="panel" data-panel="overview">
+      <div class="cards" id="ov-cards"></div>
+      <div class="card">
+        <h3>Recent activity</h3>
+        <div id="ov-activity" class="projects"></div>
+      </div>
+    </div>
+
+    <!-- ---- projects ---- -->
+    <div class="panel" data-panel="projects">
+      <div class="card">
+        <h3>Your projects</h3>
+        <p class="muted">Every project belongs to your account alone.</p>
+        <div id="proj-list" class="projects"></div>
+      </div>
+      <div class="card" id="proj-detail" hidden>
+        <h3 id="pd-title">Project</h3>
+        <div id="pd-body" class="detail"></div>
+      </div>
+    </div>
+
+    <!-- ---- profile builder ---- -->
+    <div class="panel" data-panel="profile">
+      <div class="card">
+        <h3>Your profile</h3>
+        <p class="muted">These details are what the Concierge briefs the
+           specialists with. Each field is shared only with the agents whose
+           capabilities need it, and only where you have granted it.</p>
+        <div class="row">
+          <label class="switch">
+            <input type="checkbox" id="pf-shared"> Share my profile fields with
+            the agents that need them
+          </label>
+        </div>
+        <div id="pf-fields" class="fields"></div>
+        <div class="row">
+          <button class="btn btn-primary" id="pf-save">Save profile</button>
+          <span class="muted" id="pf-status"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Permission level</h3>
+        <p class="muted">How much the Concierge may do without asking. Level 5
+           stays in force at every level.</p>
+        <div class="levels" id="pf-levels"></div>
+        <div class="row">
+          <label class="row-label" for="pf-level-select">Level</label>
+          <select id="pf-level-select"></select>
+          <button class="btn btn-primary" id="pf-level-save">Set level</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Agents you have authorised</h3>
+        <p class="muted">An unauthorised agent is still discovered and
+           offered &mdash; the Concierge asks you for the grant instead of
+           using it silently.</p>
+        <div id="pf-agents" class="agents"></div>
+      </div>
+
+      <div class="card">
+        <h3>What the Concierge remembers</h3>
+        <p class="muted">Memory is scoped to your account and your workspace.</p>
+        <div id="pf-memory" class="detail"></div>
+      </div>
+    </div>
+
+    <!-- ---- approvals ---- -->
+    <div class="panel" data-panel="approvals">
+      <div class="card">
+        <h3>Approvals</h3>
+        <p class="muted">Approving records your decision. It does not perform
+           the action &mdash; ordering, booking, paying, sending and signing
+           stay with you.</p>
+        <div id="appr-list" class="approvals"></div>
+      </div>
+    </div>
+
+    <!-- ---- agents ---- -->
+    <div class="panel" data-panel="agents">
+      <div class="card">
+        <h3>The specialist registry</h3>
+        <p class="muted">Agents are discovered by capability, not by a
+           hard-coded list. Registering one is enough for the Concierge to
+           use it.</p>
+        <div id="ag-list" class="agents"></div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script src="/app.js?v=11"></script>
+</body>
+</html>
